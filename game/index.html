@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Row: Spot the Shifts</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Lantern Row</h1>
+        <p>Spot the shifts between the two pictures</p>
+      </div>
+    </div>
+    <div class="level-chips" role="group" aria-label="Choose a scene">
+      <button type="button" data-level="0">1 Lantern Row</button>
+      <button type="button" data-level="1">2 Harbour</button>
+      <button type="button" data-level="2">3 Observatory</button>
+    </div>
+    <div class="mode-chips" role="group" aria-label="Choose a pace">
+      <button type="button" data-mode="calm">Calm</button>
+      <button type="button" data-mode="classic">Classic</button>
+      <button type="button" data-mode="blitz">Blitz</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="Game status">
+    <div class="hud-cell remain-cell">
+      <span class="hud-label">Still to find</span>
+      <strong id="remain">7</strong>
+      <span id="pips" class="pips" aria-hidden="true"></span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Scene</span>
+      <strong id="scene-name">Lantern Row</strong>
+      <span id="scene-sub" class="hud-sub">Festival night</span>
+    </div>
+    <div class="hud-cell timer-cell">
+      <span class="hud-label">Time</span>
+      <strong id="clock">2:00</strong>
+      <span class="timer-track"><span id="timer-bar"></span></span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Score</span>
+      <strong id="score">0</strong>
+      <span id="combo" class="hud-sub">Combo x1</span>
+    </div>
+    <div class="hud-actions">
+      <button type="button" id="hint-btn">Hint <span id="hints-left">3</span></button>
+      <button type="button" id="pause-btn">Pause</button>
+      <button type="button" id="sound-btn">Sound on</button>
+      <button type="button" id="restart-btn">Restart</button>
+    </div>
+  </section>
+
+  <p id="message" class="message" role="status">Click a spot that differs between the two pictures.</p>
+
+  <section class="stage" id="stage">
+    <figure class="panel">
+      <figcaption><span class="panel-tag">Picture A</span><span>Click either picture</span></figcaption>
+      <canvas id="panel-a" width="1120" height="800"></canvas>
+    </figure>
+    <div class="versus" aria-hidden="true">vs</div>
+    <figure class="panel">
+      <figcaption><span class="panel-tag alt">Picture B</span><span>Same spot, small shift</span></figcaption>
+      <canvas id="panel-b" width="1120" height="800"></canvas>
+    </figure>
+    <div id="overlay" class="overlay" hidden>
+      <div class="overlay-card">
+        <p id="overlay-kicker" class="overlay-kicker">Scene complete</p>
+        <h2 id="overlay-title">Every shift found</h2>
+        <p id="overlay-stars" class="overlay-stars" aria-label="Star rating"></p>
+        <p id="overlay-text"></p>
+        <div class="overlay-actions">
+          <button type="button" id="overlay-next">Next scene</button>
+          <button type="button" id="overlay-again">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="help">
+    <span><b>Mouse</b> click a difference</span>
+    <span><b>Arrows or WASD</b> move the ring</span>
+    <span><b>Enter</b> guess</span>
+    <span><b>H</b> hint</span>
+    <span><b>P</b> pause</span>
+    <span><b>1 2 3</b> scenes</span>
+    <span>Wrong guesses cost time in Classic and Blitz</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
